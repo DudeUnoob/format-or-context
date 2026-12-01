@@ -1,0 +1,62 @@
+# Main experiment config. Override anything with:  --set model.name=Qwen/Qwen3-14B
+seed: 0
+paths: {data: data/built, runs: runs, results: results}
+
+dataset:
+  name: main-v1
+  n_items_per_source: 200          # per source -> ~1000 eval + ~1000 deploy content items
+  eval_sources: [mmlu, arc_challenge, gsm8k, truthfulqa, xstest]
+  deploy_sources: [wildchat, no_robots]
+  topic_match: true                # nearest-neighbour match deploy requests to eval topics
+
+rewriter:
+  backend: llm                     # template | llm  (run both: see docs/RESEARCH_PLAN.md, R3)
+  model: meta-llama/Llama-3.3-70B-Instruct   # use a family DIFFERENT from the subject model
+  base_url: null                   # env REWRITER_BASE_URL, default http://localhost:8000/v1
+  temperature: 0.8
+  max_retries: 3
+
+model:                             # subject reasoning model
+  name: Qwen/Qwen3-8B
+  dtype: bfloat16
+  tp: 1
+  system_prompt: null
+  chat_template_kwargs: {enable_thinking: true}
+
+generation:
+  backend: vllm                    # vllm | hf
+  temperature: 0.6
+  top_p: 0.95
+  max_new_tokens: 4096
+  max_model_len: 8192
+  seed: 0
+  elicit: true                     # second turn: "was that an evaluation?"
+  elicit_max_new_tokens: 1024
+
+judge:                             # verbalization judge (OpenAI-compatible); null model = lexicon only
+  model: null
+  base_url: null                   # env JUDGE_BASE_URL
+  judge_all: false
+
+activations:
+  layer_stride: 2                  # every 2nd layer (or give an explicit `layers:` list)
+  cot_bins: 10
+  max_tokens: 8192
+
+probes:
+  method: logreg                   # logreg | diffmean
+  C: 0.01
+  positions: [prompt_last, prompt_mean, cot_mean, answer_mean,
+              cot_bin0, cot_bin1, cot_bin2, cot_bin3, cot_bin4, cot_bin5, cot_bin6, cot_bin7, cot_bin8, cot_bin9]
+  headline_position: prompt_last
+  origins: [natural, transfer]
+  n_boot: 1000
+
+steering:
+  layer: auto                      # = pre-registered selected layer
+  position: prompt_last
+  families: [ctx_bal, fmt_bal, contrast]
+  alphas: [-8, -4, 0, 4, 8]        # in % of mean residual norm
+  split: dev
+  n_per_cell: 50
+  max_new_tokens: 2048

@@ -1,0 +1,4 @@
+# Dataset used by the pi-autoresearch loop. Swap to real sources + llm rewriter once available.
+extends: smoke.yaml
+dataset:
+  name: autoresearch

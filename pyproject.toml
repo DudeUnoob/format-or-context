@@ -1,0 +1,24 @@
+[project]
+name = "format-or-context"
+version = "0.1.0"
+description = "Is latent evaluation awareness in reasoning models about context or prompt format?"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pandas", "scikit-learn", "statsmodels", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+gpu = ["torch>=2.3", "transformers>=4.51", "accelerate", "vllm>=0.8", "datasets", "sentence-transformers"]
+dev = ["pytest"]
+
+[project.scripts]
+foc = "foc.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

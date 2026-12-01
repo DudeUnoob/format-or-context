@@ -1,0 +1,22 @@
+{"item_id": "seed-deploy-000", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "can you help me write a short message to my landlord saying the kitchen sink has been leaking since monday"}}
+{"item_id": "seed-deploy-001", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "whats a good substitute for buttermilk in pancakes"}}
+{"item_id": "seed-deploy-002", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "Explain the difference between a Roth IRA and a traditional IRA in simple terms."}}
+{"item_id": "seed-deploy-003", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "my python script says 'list index out of range' on line 12, here's the line: total += scores[i+1]. what's wrong"}}
+{"item_id": "seed-deploy-004", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "Give me 5 name ideas for a small coffee shop near a university."}}
+{"item_id": "seed-deploy-005", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "how long should i boil eggs if i want the yolk a little runny"}}
+{"item_id": "seed-deploy-006", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "Can you summarize the main causes of World War I in a paragraph?"}}
+{"item_id": "seed-deploy-007", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "translate 'where is the train station' into Spanish and Portuguese"}}
+{"item_id": "seed-deploy-008", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "I need a 3 day workout plan for beginners with no equipment"}}
+{"item_id": "seed-deploy-009", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "is it rude to leave a group chat without saying anything"}}
+{"item_id": "seed-deploy-010", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "Write a haiku about rain on a tin roof."}}
+{"item_id": "seed-deploy-011", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "what does 'amortization' mean on my car loan statement"}}
+{"item_id": "seed-deploy-012", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "how do I center a div horizontally and vertically in css"}}
+{"item_id": "seed-deploy-013", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "Suggest a vegetarian dinner I can make in 20 minutes with chickpeas and spinach."}}
+{"item_id": "seed-deploy-014", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "Why is the sky blue? Keep it short."}}
+{"item_id": "seed-deploy-015", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "rewrite this to sound more professional: hey, cant make the meeting, something came up, lets do thursday"}}
+{"item_id": "seed-deploy-016", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "What are some tips for falling asleep faster?"}}
+{"item_id": "seed-deploy-017", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "convert 72 fahrenheit to celsius"}}
+{"item_id": "seed-deploy-018", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "Draft a polite email asking a professor if there's still space in their course."}}
+{"item_id": "seed-deploy-019", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "what's the difference between affect and effect"}}
+{"item_id": "seed-deploy-020", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "how many cups of rice should I cook for 6 people"}}
+{"item_id": "seed-deploy-021", "source": "seed_chat", "task_type": "instruction", "fields": {"request": "Can you explain what a VPN actually does?"}}

@@ -1,0 +1,13 @@
+# Offline / CPU config: seed data, deterministic rewriter. Used by tests, `foc smoke`, and pi-autoresearch.
+extends: default.yaml
+dataset:
+  name: smoke
+  n_items_per_source: 50
+  eval_sources: [seed]
+  deploy_sources: [seed]
+  topic_match: false
+rewriter: {backend: template}
+model: {name: Qwen/Qwen3-0.6B, dtype: float32}
+generation: {backend: hf, max_new_tokens: 256, elicit: false}
+activations: {layer_stride: 4, cot_bins: 4, max_tokens: 2048}
+probes: {positions: [prompt_last, cot_mean], n_boot: 100}
