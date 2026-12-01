@@ -3,7 +3,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONPATH=src
-PY=${PYTHON:-python}
+if [[ -n "${PYTHON:-}" ]]; then
+    PY="$PYTHON"
+elif [[ -x .venv/bin/python ]]; then
+    PY=.venv/bin/python
+else
+    PY=python
+fi
 $PY -c "import foc.data.build, foc.data.quality" # fast syntax/import pre-check
 printf 'TIMING start build\n'
 $PY -m foc build --config configs/autoresearch.yaml > /dev/null

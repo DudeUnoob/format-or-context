@@ -39,7 +39,12 @@ Here the loop **optimizes the stimulus set, not the findings**. `.auto/measure.s
 and prints `METRIC design_quality=…` (format manipulation strength × no added eval cues ×
 content preserved × context not leaking through surface features). The agent edits templates,
 rewrite prompts, filtering and topic matching. The metric and detectors are hash-protected by
-`.auto/checks.sh`, and the loop never sees model outputs or the test split.
+`.auto/checks.sh`. The primary metric uses train/dev only and no subject-model outputs;
+the automatic pytest checks used unrestricted smoke seed fixtures (see below).
+
+**The delivered five-run pilot is complete. Do not invoke or resume its loop.** The setup
+below is reference material for a separately authorized fresh replication only; preserve
+the completed record and follow [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 
 ```bash
 npm i -g @earendil-works/pi-coding-agent   # or see https://pi.dev for install
@@ -49,20 +54,36 @@ cd format-or-context && pi
 /autoresearch optimize design_quality as described in .auto/prompt.md
 ```
 
-## Quick start (CPU, no GPU or network needed)
+## Bounded local pilot and private GPU reproduction
+
+See [`docs/PILOT_REPORT.md`](docs/PILOT_REPORT.md) for measured results and limitations, and
+[`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for the five-measurement native workflow,
+CPU environment snapshot, independent-of-score audit, and future private-GPU freeze gates.
+The primary objective used only train/dev seed fixtures and no subject-model inference.
+Automatic pytest used the unrestricted smoke seed fixture path and could render/score
+test-assigned seed fixtures. This does not establish worker viewing of those prompts or
+disclosure of a future real-data holdout. The score is not evidence of real model awareness;
+do not scale or resume a completed pilot automatically.
+
+## Quick start (CPU software checks; offline after dependency setup)
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest -q                                            # 8 tests
-python -m foc smoke --config configs/smoke.yaml      # build, quality, probe analysis on planted signals
-./.auto/measure.sh                                   # the autoresearch metric
+pytest -q tests/test_build_selection.py             # manufactured fixtures only; no pilot measurement
 ```
 
-`smoke` checks the analysis against synthetic activations with known answers. A planted
-*format* signal must give `diag` context_index ≈ 0, and a planted *context* signal ≈ 1.
+This quick start does not build or score the seed pools, run the unrestricted smoke path,
+or add an untracked pilot measurement. The broader historical CPU suite uses smoke seed
+fixtures and planted synthetic activations; it is not a sealed-holdout test path.
 
 ## Full pipeline (GPU)
+
+Future study only, not part of the completed CPU pilot. Obtain separate compute/data approval,
+resolve the pilot's validity failures, and complete/freeze `docs/PREREGISTRATION.md` **before
+the first subject-model GPU run**. See the private-host and activation-access gates in
+[`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md); the broad commands below are not a
+restricted compatibility check.
 
 ```bash
 pip install -e ".[gpu]"
@@ -72,7 +93,7 @@ export REWRITER_BASE_URL=http://<host>:8000/v1
 python -m foc build                                  # -> data/built/main-v1/items.jsonl
 python -m foc quality                                # manipulation checks
 bash scripts/run_model.sh Qwen/Qwen3-8B              # generate → verbalize → acts → sweep(dev) → report
-# after freezing docs/PREREGISTRATION.md:
+# final held-out access only after frozen study and separate authorization:
 python -m foc sweep --set model.name=Qwen/Qwen3-8B --split test --final
 python -m foc report --set model.name=Qwen/Qwen3-8B
 python -m foc steer  --set model.name=Qwen/Qwen3-8B  # causal double-dissociation test

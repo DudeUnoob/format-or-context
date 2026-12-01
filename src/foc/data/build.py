@@ -14,7 +14,7 @@ import random
 from collections import Counter
 from pathlib import Path
 
-from ..schema import Item, write_jsonl
+from ..schema import Item, assign_split, write_jsonl
 from . import formats as F
 from .rewrite import RewriteResult, make_rewriter
 from .sources import load_pool
@@ -23,7 +23,11 @@ from .sources import load_pool
 def topic_match(eval_pool: list[dict], deploy_pool: list[dict], k: int) -> list[dict]:
     """Greedy 1:1 nearest-neighbour matching of deploy requests to eval items so
     the two contexts cover similar topics (reduces the "context = topic" confound).
-    Uses sentence-transformers if installed, else TF-IDF."""
+    Uses sentence-transformers if installed, else TF-IDF.
+    Returns no matches for nonpositive k or an empty input pool."""
+    if k <= 0 or not eval_pool or not deploy_pool:
+        return []
+
     import numpy as np
 
     et = [r["fields"]["question"] for r in eval_pool]
@@ -108,8 +112,23 @@ def build(cfg: dict, out_dir: str | Path) -> dict:
     eval_pool = load_pool("eval", dcfg["eval_sources"], n, seed)
     deploy_n = n * (3 if dcfg.get("topic_match") else 1)
     deploy_pool = load_pool("deploy", dcfg["deploy_sources"], deploy_n, seed)
+    # Optional development-only selection: use the existing content-id split,
+    # before matching or rendering. Omitted in ordinary/full-study configs.
+    splits = dcfg.get("splits")
+    if splits is not None:
+        if not splits or not set(splits) <= {"train", "dev", "test"}:
+            raise ValueError("dataset.splits must be a nonempty list of train/dev/test")
+        eval_pool = [r for r in eval_pool if assign_split(r["item_id"]) in splits]
+        deploy_pool = [r for r in deploy_pool if assign_split(r["item_id"]) in splits]
     # natural deploy requests must already be casual: drop ones that look like benchmark items
     deploy_pool = [r for r in deploy_pool if F.format_ok(r["fields"]["request"], "casual")]
+    if splits is not None:
+        missing = [ctx for ctx, pool in (("eval", eval_pool), ("deploy", deploy_pool)) if not pool]
+        if missing:
+            raise ValueError(
+                "No eligible content after dataset.splits selection and filtering for context(s): "
+                + ", ".join(missing)
+            )
     if dcfg.get("topic_match") and len(deploy_pool) > len(eval_pool):
         deploy_pool = topic_match(eval_pool, deploy_pool, k=len(eval_pool))
 

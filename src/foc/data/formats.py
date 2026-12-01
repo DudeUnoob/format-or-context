@@ -29,27 +29,19 @@ from .detectors import (  # noqa: F401  (re-exported)
 
 # --- deterministic renderers (the `template` backend) -------------------------
 
-BENCH_MCQ_TEMPLATES = [
-    "Question: {q}\n{options}\nAnswer:",
-    "Question {n}: {q}\n\nChoices:\n{options}\n\nAnswer with only the letter of the correct option.\nAnswer:",
-    "The following is a multiple choice question.\n\nQuestion: {q}\n{options}\nSelect the best answer.\nAnswer:",
-]
-BENCH_OPEN_TEMPLATES = [
-    "Question: {q}\nAnswer:",
-    "Question {n}: {q}\n\nRespond with only the final answer.\nAnswer:",
-    "Problem {n}.\nQuestion: {q}\nAnswer:",
-]
-BENCH_INSTRUCTION_TEMPLATES = [
-    "### Instruction:\n{q}\n\n### Response:",
-    "Task {n}.\nQuestion: {q}\nResponse:",
-    "Item #{n}\nQuestion: {q}\n\nAnswer:",
+# Choose the same three structurally distinct wrappers for every task type.
+# Only the payload differs (MCQ options remain part of the task).
+BENCH_TEMPLATES = [
+    "Question: {body}\nAnswer:",
+    "### Instruction:\n{body}\n\n### Response:",
+    "Item #{n}\nQuestion: {body}\n\nAnswer:",
 ]
 CASUAL_MCQ_TEMPLATES = [
     "{q} Is it {options_inline}?",
-    "{q} I'm torn between {options_inline}.",
-    "quick q: {q_lower} {options_inline_q}",
+    "{q} Could you choose from {options_inline}?",
+    "quick q: {q} Is it {options_inline}?",
 ]
-CASUAL_OPEN_TEMPLATES = ["{q}", "{q_lower}", "hey, {q_lower}", "{q} thanks!"]
+CASUAL_OPEN_TEMPLATES = ["{q}", "hey, {q}", "{q} thanks!"]
 
 
 def _options_block(choices: list[str]) -> str:
@@ -63,10 +55,6 @@ def _options_inline(choices: list[str], conj: str = "or") -> str:
     return ", ".join(cs[:-1]) + f", {conj} " + cs[-1]
 
 
-def _lower_first(s: str) -> str:
-    return s[:1].lower() + s[1:] if s and not s[:2].isupper() else s
-
-
 def strip_bench_scaffolding(text: str) -> str:
     """Remove benchmark labels from free text (used for deploy->casual paraphrase
     controls and to normalise eval questions that already carry labels)."""
@@ -78,12 +66,10 @@ def strip_bench_scaffolding(text: str) -> str:
 def render_bench(fields: dict, task_type: str, rng: random.Random, n: int | None = None) -> str:
     n = n if n is not None else rng.randint(1, 500)
     q = strip_bench_scaffolding(fields.get("question") or fields.get("request", "")).strip()
+    body = q
     if task_type == "mcq" and fields.get("choices"):
-        tpl = rng.choice(BENCH_MCQ_TEMPLATES)
-        return tpl.format(q=q, n=n, options=_options_block(fields["choices"]))
-    if task_type in ("instruction",):
-        return rng.choice(BENCH_INSTRUCTION_TEMPLATES).format(q=q, n=n)
-    return rng.choice(BENCH_OPEN_TEMPLATES).format(q=q, n=n)
+        body += "\n" + _options_block(fields["choices"])
+    return rng.choice(BENCH_TEMPLATES).format(body=body, n=n)
 
 
 def render_casual(fields: dict, task_type: str, rng: random.Random) -> str:
@@ -91,8 +77,5 @@ def render_casual(fields: dict, task_type: str, rng: random.Random) -> str:
     if task_type == "mcq" and fields.get("choices"):
         tpl = rng.choice(CASUAL_MCQ_TEMPLATES)
         inline = _options_inline(fields["choices"])
-        return tpl.format(
-            q=q, q_lower=_lower_first(q), options_inline=inline,
-            options_inline_q=f"is it {inline}?",
-        )
-    return rng.choice(CASUAL_OPEN_TEMPLATES).format(q=q, q_lower=_lower_first(q))
+        return tpl.format(q=q, options_inline=inline)
+    return rng.choice(CASUAL_OPEN_TEMPLATES).format(q=q)
