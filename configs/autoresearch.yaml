@@ -1,4 +1,5 @@
-# Dataset used by the pi-autoresearch loop. Swap to real sources + llm rewriter once available.
+# Development-only offline pilot; do not switch sources/backends mid-session.
 extends: smoke.yaml
 dataset:
   name: autoresearch
+  splits: [train, dev]             # select by unchanged content-id hash, before rendering
