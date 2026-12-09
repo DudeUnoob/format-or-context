@@ -1,7 +1,10 @@
 # Is it awareness, or just the format?
 ### Capstone talk script · Austin AI Alignment · 5:00 · 15 slides
 
+Presented at the Austin AI Alignment intro fellowship on **December 8, 2026**.
+
 Canva deck: https://canva.link/cmy1udh6v1f0e56 (the same text is in each slide's speaker notes)
+PDF: [`format-or-context-slides.pdf`](format-or-context-slides.pdf) · slide images: [`slides/`](slides/)
 Pace: about 140 words a minute. Slides 3, 8 and 15 are quick transitions; slide 12 (Results) carries the talk, so protect its minute.
 
 ---
