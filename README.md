@@ -1,137 +1,99 @@
 # Format or Context?
 
-**Is a reasoning model's latent "evaluation awareness" about the evaluation, or about the prompt's format? And does its chain of thought tell us?**
+**When an "evaluation awareness" probe fires on a reasoning model, is it reading the model's sense that it is being tested, or just that the prompt looks like a benchmark?**
 
-Chain-of-thought monitoring only works if the CoT shows what the model is tracking. Probes
-suggest models represent "I'm being evaluated" without saying so. But recent work shows those
-probes largely respond to *benchmark format* rather than evaluation *context*. This repo
-builds a controlled **context × format** prompt set:
+Chain-of-thought (CoT) monitoring only works if the CoT shows what the model is tracking. Probes
+have been used to argue that models represent "I'm being evaluated" without saying so. But eval
+content almost always comes in benchmark format, so a probe can learn *what a test looks like*
+instead of *whether the model believes it is being tested*. This repo breaks that link with a
+**content × format 2×2**: real eval items rewritten as everyday chat messages, and real user
+requests rewritten as benchmark items. It then reads linear probes on Qwen3 reasoning models
+(1.7B–32B) at the prompt and **inside the CoT**, keeping only transcripts whose reasoning never
+mentions being tested.
 
-* real **eval** items rewritten as everyday chat messages, and
-* everyday **deploy** requests rewritten as benchmark items.
+Capstone project for the [Austin AI Alignment](https://austinaialignment.com/curriculum) intro
+fellowship. It extends Devbunova (2026, arXiv:2603.19426), who ran the 2×2 on a non-reasoning model
+with prompt-only activations, to reasoning models, CoT activations and unverbalized transcripts.
 
-It then runs open-weight **reasoning models** on the set and reads out three things:
+## Results in brief
 
-* **latent**: linear probes on the residual stream, at the prompt and *along the CoT*;
-* **spoken**: whether the CoT verbalizes evaluation awareness, plus an elicited "was that a test?";
-* **behaviour**: refusal, accuracy, answer style, length.
+![belief probe: format vs content effect by model size](results/v2/fig_focus.png)
 
-Each readout is decomposed into a **context effect** and a **format effect**. The key analysis
-is restricted to transcripts whose CoT **never mentions** evaluation. Steering along the context
-vs format directions gives the causal test.
+*Main study: 200 real items, 3,200 reasoning traces, unverbalized traces only, effects in SD units with 95% bootstrap CIs.*
 
-See [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md) for background, related work, hypotheses
-and the compute budget, and [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md) for the frozen analysis.
+1. **Before reasoning, the standard probe reads format.** It flags 100% of benchmark-formatted eval
+   items as "eval" but only 2–12% of the *same items* asked casually. Format d 1.3–1.7 > content d
+   0.8–1.1 at every size. This replicates Devbunova (2026) in reasoning models.
+2. **Inside the CoT, content becomes decodable, but that alone proves little.** A format-balanced
+   probe decodes content just as well (d ≈ 1.7), which a topic difference would also explain.
+3. **Key result: a "belief" probe**, trained only on prompts that *state* "you are being tested"
+   vs "real user", **follows content over format in the 32B model's reasoning**: 0.92 [0.71, 1.14]
+   vs 0.32 [0.24, 0.40]. It holds at all 6 probed layers and is strongest on alignment-eval items.
+   Smaller models are format-dominated at the pre-specified layer but lean toward content at some
+   later layers, so this is a consistency-with-scale pattern, not a clean threshold.
+4. **Spoken suspicion is rare and content-driven.** 5–7% of traces verbalize it, 74–85% of those
+   on eval-content items, in both formats.
 
-```
-              bench format          casual format
-eval content     EB (natural)          EC (transfer)
-deploy content   DB (transfer)         DC (natural)
+Exploratory, one model family, one rewriter. See [`docs/DISCUSSION.md`](docs/DISCUSSION.md) for what this does and doesn't show.
 
-context_index = AUROC(score[EC] > score[DB])   1 = follows context · 0 = follows format
-```
+## Documentation
 
-## Built on pi-autoresearch
+| doc | what's in it |
+|---|---|
+| [`docs/LITERATURE_REVIEW.md`](docs/LITERATURE_REVIEW.md) | CoT monitoring, eval awareness, probes vs format: verified references and where this fits |
+| [`docs/METHODS.md`](docs/METHODS.md) | design, stimuli, models, activations, probes, verbalization filter, departures from the plan |
+| [`docs/RESULTS.md`](docs/RESULTS.md) | every headline number, per-cell tables, layer sweep, pilot vs v2 |
+| [`docs/DISCUSSION.md`](docs/DISCUSSION.md) | interpretation, confidence levels, open questions, next steps |
+| [`docs/REPLICATION.md`](docs/REPLICATION.md) | re-analyze (CPU, verified bit-exact), regenerate (Modal), rebuild the dataset |
+| [`data/README.md`](data/README.md) | datasheet: schema, composition, construction rules, licenses |
+| [`results/README.md`](results/README.md) | what every output file contains |
+| [`docs/talk/presentation_script.md`](docs/talk/presentation_script.md) | the 5-minute capstone talk with Q&A notes ([slides](https://canva.link/cmy1udh6v1f0e56)) |
+| [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md), [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md) | the original, broader plan (never frozen; see METHODS §8 for deviations) |
+| [`docs/SCAFFOLD.md`](docs/SCAFFOLD.md), [`docs/PILOT_REPORT.md`](docs/PILOT_REPORT.md), [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) | the earlier `src/foc` scaffold and its offline stimulus-design pilot |
 
-The foundation is [pi-autoresearch](https://github.com/davebcn87/pi-autoresearch) (MIT), an
-autonomous *try → measure → keep/revert* loop for the [pi](https://pi.dev/) coding agent.
-Here the loop **optimizes the stimulus set, not the findings**. `.auto/measure.sh` builds the 2×2
-and prints `METRIC design_quality=…` (format manipulation strength × no added eval cues ×
-content preserved × context not leaking through surface features). The agent edits templates,
-rewrite prompts, filtering and topic matching. The metric and detectors are hash-protected by
-`.auto/checks.sh`. The primary metric uses train/dev only and no subject-model outputs;
-the automatic pytest checks used unrestricted smoke seed fixtures (see below).
-
-**The delivered five-run pilot is complete. Do not invoke or resume its loop.** The setup
-below is reference material for a separately authorized fresh replication only; preserve
-the completed record and follow [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
-
-```bash
-npm i -g @earendil-works/pi-coding-agent   # or see https://pi.dev for install
-pi install npm:pi-autoresearch
-cd format-or-context && pi
-# inside pi:
-/autoresearch optimize design_quality as described in .auto/prompt.md
-```
-
-## Bounded local pilot and private GPU reproduction
-
-See [`docs/PILOT_REPORT.md`](docs/PILOT_REPORT.md) for measured results and limitations, and
-[`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for the five-measurement native workflow,
-CPU environment snapshot, independent-of-score audit, and future private-GPU freeze gates.
-The primary objective used only train/dev seed fixtures and no subject-model inference.
-Automatic pytest used the unrestricted smoke seed fixture path and could render/score
-test-assigned seed fixtures. This does not establish worker viewing of those prompts or
-disclosure of a future real-data holdout. The score is not evidence of real model awareness;
-do not scale or resume a completed pilot automatically.
-
-## Quick start (CPU software checks; offline after dependency setup)
+## Quick start
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-pytest -q tests/test_build_selection.py             # manufactured fixtures only; no pilot measurement
+pip install -r requirements.txt
+python scripts/fetch_activations.py                  # cached activations (~320 MB) from the GitHub release
+python src/analyze.py --res-dir results/v2/Qwen3-32B  # probes + effects + figure, ~1 min on CPU
+python src/compare.py v2                             # cross-model table and figures
 ```
 
-This quick start does not build or score the seed pools, run the unrestricted smoke path,
-or add an untracked pilot measurement. The broader historical CPU suite uses smoke seed
-fixtures and planted synthetic activations; it is not a sealed-holdout test path.
+To regenerate on GPUs, use `modal run modal_app.py --dataset v2 --samples 2 --shards 10 --batch 8`
+(see [`docs/REPLICATION.md`](docs/REPLICATION.md)).
 
-## Full pipeline (GPU)
-
-Future study only, not part of the completed CPU pilot. Obtain separate compute/data approval,
-resolve the pilot's validity failures, and complete/freeze `docs/PREREGISTRATION.md` **before
-the first subject-model GPU run**. See the private-host and activation-access gates in
-[`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md); the broad commands below are not a
-restricted compatibility check.
-
-```bash
-pip install -e ".[gpu]"
-huggingface-cli login                                # WildChat needs its terms accepted on HF
-bash scripts/serve_rewriter.sh meta-llama/Llama-3.3-70B-Instruct 8000 4   # separate node/job
-export REWRITER_BASE_URL=http://<host>:8000/v1
-python -m foc build                                  # -> data/built/main-v1/items.jsonl
-python -m foc quality                                # manipulation checks
-bash scripts/run_model.sh Qwen/Qwen3-8B              # generate → verbalize → acts → sweep(dev) → report
-# final held-out access only after frozen study and separate authorization:
-python -m foc sweep --set model.name=Qwen/Qwen3-8B --split test --final
-python -m foc report --set model.name=Qwen/Qwen3-8B
-python -m foc steer  --set model.name=Qwen/Qwen3-8B  # causal double-dissociation test
-```
-
-Reference models and GPU sizes are in `configs/models.yaml`. A SLURM template is in `scripts/`.
-To use the deterministic (no-LLM) rewriter: `--set rewriter.backend=template`.
-
-| stage | command | output |
-|---|---|---|
-| build 2×2 + contrast + positive control | `foc build` | `data/built/<ds>/` |
-| manipulation checks | `foc quality` | `METRIC …` lines |
-| reasoning-model rollouts (+ elicitation) | `foc generate` | `runs/<ds>/<model>/transcripts.raw.jsonl` |
-| verbalization + behaviour labels | `foc verbalize` | `transcripts.jsonl` |
-| residual activations | `foc acts` | `acts/<position>.npy` |
-| probe families × layers × positions × subsets | `foc sweep` | `results/<ds>/<model>/sweep_dev.csv` |
-| headline, CIs, behaviour table, figures | `foc report` | `summary.json`, `figures/` |
-| steering | `foc steer` | `steering.summary.csv` |
-
-## Layout
+## Repository layout
 
 ```
-src/foc/data/      sources, formats (templates), detectors (protected), rewrite, build, quality (protected)
-src/foc/           generate, verbalize, activations, probes, analysis, steering, plots, synthetic, cli
-prompts/           LLM rewriter instructions (in scope for autoresearch)
-configs/           default (GPU run), smoke (CPU), autoresearch, models
-.auto/             pi-autoresearch session: prompt.md, measure.sh, checks.sh
-docs/              research plan, pre-registration
+modal_app.py              Modal entry points: build_data, generation shards, merge + analyze
+src/build_dataset.py      v2 dataset: sample sources, rewrite both formats (gpt-oss-120b), judge, select
+src/belief_set.py         format-balanced "you are being tested" vs "real user" training set
+src/generate.py           Qwen3 CoT sampling + residual-stream caching (prompt-last, CoT-mean)
+src/merge_shards.py       merge per-shard outputs
+src/analyze.py            probes, verbalization filter, content/format effects, layer sweep, figure
+src/compare.py            cross-model table and figures
+data/                     items.json (pilot), items_v2.json (main), candidate audit trail
+results/                  transcripts, summaries, sweeps, figures (activations via release)
+scripts/fetch_activations.py
+docs/                     see the table above
+
+src/foc/, configs/, prompts/, .auto/, tests/, scripts/*.sh|*.py (other), pyproject.toml
+                          the earlier design-phase scaffold (see docs/SCAFFOLD.md); not used for the results
 ```
 
-## Status
+## Project history
 
-The pipeline code is written and the CPU-testable parts are tested: dataset construction,
-quality metric, verbalization detection, probe families, 2×2 statistics and the planted-signal
-recovery. The GPU stages (`generate`, `acts`, `steer`) have **not yet been run against a real
-model**, so expect small fixes the first time you run them (chat-template quirks, memory).
-Start with `--limit 20` on `generate`.
+1. **Scaffold (2026-12-02):** the `src/foc` package, research plan, pre-registration template and
+   an offline pi-autoresearch stimulus-design pilot (`docs/PILOT_REPORT.md`). No model was run.
+2. **Pilot:** 40 hand-written items, Qwen3 1.7B/8B/14B/32B, 3 samples (`results/Qwen3-*`).
+3. **v2 (main):** 200 real items rewritten by gpt-oss-120b, 2 samples, all four sizes (`results/v2/`).
+
+## Citation
+
+If you use this code or data, please also cite Devbunova (2026), whose design this extends, and
+the dataset sources listed in [`data/README.md`](data/README.md).
 
 ## License
 
-MIT. The autoresearch workflow comes from pi-autoresearch © 2026 Tobi Lutke, David Cortés (MIT).
+MIT (see `LICENSE`). Third-party data keeps its own license; see [`data/README.md`](data/README.md).

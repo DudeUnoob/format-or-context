@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "samples": 2,
+  "max_new": 2048,
+  "seed": 0,
+  "layers": [
+    9,
+    14,
+    18,
+    22,
+    27,
+    32
+  ],
+  "n_layers": 36,
+  "n_belief": 120,
+  "num_shards": 10,
+  "items": "items_v2.json"
+}
