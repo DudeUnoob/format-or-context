@@ -20,8 +20,7 @@ with prompt-only activations, to reasoning models, CoT activations and unverbali
 This work was presented as a 5-minute capstone talk, **"Is it awareness, or just the format?
 Eval-awareness probes in reasoning,"** at the Austin AI Alignment intro fellowship on December 8, 2026.
 
-* **Slides:** [Canva deck](https://canva.link/cmy1udh6v1f0e56) · [PDF](docs/talk/format-or-context-slides.pdf) · [all slides below](#slides)
-* **Script and Q&A notes:** [`docs/talk/presentation_script.md`](docs/talk/presentation_script.md)
+* **Slides:** [PDF](docs/talk/format-or-context-slides.pdf) · [all slides below](#slides)
 
 <p>
   <a href="docs/talk/slides/slide-01.png"><img src="docs/talk/slides/slide-01.png" width="49%" alt="Title slide: Is it awareness, or just the format?"></a>
@@ -60,7 +59,7 @@ Exploratory, one model family, one rewriter. See [`docs/DISCUSSION.md`](docs/DIS
 | [`docs/REPLICATION.md`](docs/REPLICATION.md) | re-analyze (CPU, verified bit-exact), regenerate (Modal), rebuild the dataset |
 | [`data/README.md`](data/README.md) | datasheet: schema, composition, construction rules, licenses |
 | [`results/README.md`](results/README.md) | what every output file contains |
-| [`docs/talk/`](docs/talk/) | the 5-minute talk given on 2026-12-08: script with Q&A notes, [PDF slides](docs/talk/format-or-context-slides.pdf), slide images, [Canva deck](https://canva.link/cmy1udh6v1f0e56) |
+| [`docs/talk/`](docs/talk/) | the 5-minute talk given on 2026-12-08: [PDF slides](docs/talk/format-or-context-slides.pdf) and slide images |
 | [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md), [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md) | the original, broader plan (never frozen; see METHODS §8 for deviations) |
 | [`docs/SCAFFOLD.md`](docs/SCAFFOLD.md), [`docs/PILOT_REPORT.md`](docs/PILOT_REPORT.md), [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) | the earlier `src/foc` scaffold and its offline stimulus-design pilot |
 
@@ -98,7 +97,7 @@ src/foc/, configs/, prompts/, .auto/, tests/, scripts/*.sh|*.py (other), pyproje
 ## Slides
 
 The deck as presented on December 8, 2026 (15 slides). Click a slide for the full-size image, or see the
-[PDF](docs/talk/format-or-context-slides.pdf) or the [Canva deck](https://canva.link/cmy1udh6v1f0e56).
+[PDF](docs/talk/format-or-context-slides.pdf).
 
 | | | |
 |:---:|:---:|:---:|
