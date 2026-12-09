@@ -10,3 +10,12 @@ logs/
 *.npy
 .env
 *.egg-info/
+
+# --- capstone pipeline (modal_app.py + src/*.py) ---
+# Activations are large (~320 MB merged). They are published as GitHub Release assets;
+# fetch them with scripts/fetch_activations.py.
+results/**/acts*.npz
+# Per-shard outputs are redundant with the merged files.
+results/**/*.shard*.jsonl
+results/**/*.shard*.npz
+.claude/

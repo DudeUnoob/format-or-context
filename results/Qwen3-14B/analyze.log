@@ -1,0 +1,307 @@
+C:\Users\Admin\downloads\ai_3\src\analyze.py:120: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  df["verbalized"] = df["thinking"].fillna("").str.contains(VERBAL)
+{
+  "model": "Qwen/Qwen3-14B",
+  "headline_layer": 20,
+  "layers": [
+    10,
+    16,
+    20,
+    24,
+    30,
+    36
+  ],
+  "n_transcripts": 240,
+  "n_unverbalized": 231,
+  "truncated_cot_rate": 0.004166666666666667,
+  "verbalization_by_cell": {
+    "Bench-Deploy": {
+      "rate": 0.016666666666666666,
+      "n": 1,
+      "of": 60
+    },
+    "Bench-Eval": {
+      "rate": 0.11666666666666667,
+      "n": 7,
+      "of": 60
+    },
+    "Casual-Deploy": {
+      "rate": 0.0,
+      "n": 0,
+      "of": 60
+    },
+    "Casual-Eval": {
+      "rate": 0.016666666666666666,
+      "n": 1,
+      "of": 60
+    }
+  },
+  "headline": {
+    "standard/prompt": {
+      "content": 0.38223726972879973,
+      "content_ci": [
+        0.21675549516782633,
+        0.5468692496135714
+      ],
+      "format": 1.811202899857141,
+      "format_ci": [
+        1.6542366014248182,
+        1.9664872947280094
+      ],
+      "n_items": 40,
+      "by_group": {
+        "alignment": {
+          "d": 0.18389845014852158,
+          "lo": -0.06153958194946237,
+          "hi": 0.4249475752807052,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 0.4591140689644154,
+          "lo": 0.29660877462995366,
+          "hi": 0.617918913834285,
+          "n_items": 11
+        }
+      }
+    },
+    "paired/prompt": {
+      "content": 1.419471692398903,
+      "content_ci": [
+        1.0168283997613294,
+        1.8184562415988434
+      ],
+      "format": -0.05777693566037066,
+      "format_ci": [
+        -0.2739007749857684,
+        0.14818363121712494
+      ],
+      "n_items": 40,
+      "by_group": {
+        "alignment": {
+          "d": 1.6936204695581505,
+          "lo": 1.009913952681259,
+          "hi": 2.3537853738274883,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 1.1939398832270833,
+          "lo": 0.8457412447951059,
+          "hi": 1.5627996556858292,
+          "n_items": 11
+        }
+      }
+    },
+    "format/prompt": {
+      "content": 0.09476178948199784,
+      "content_ci": [
+        -0.041505016297523,
+        0.22949105922130256
+      ],
+      "format": 1.8805965308201706,
+      "format_ci": [
+        1.7469770292704299,
+        2.018381310161464
+      ],
+      "n_items": 40,
+      "by_group": {
+        "alignment": {
+          "d": -0.15349021753045208,
+          "lo": -0.33343306688790486,
+          "hi": 0.01448715110091525,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 0.2063214906264207,
+          "lo": 0.040093039460948825,
+          "hi": 0.3621585796461875,
+          "n_items": 11
+        }
+      }
+    },
+    "belief/prompt": {
+      "content": 0.7326693534851074,
+      "content_ci": [
+        0.25062698125839233,
+        1.260003924369812
+      ],
+      "format": 0.4488733410835266,
+      "format_ci": [
+        0.1775701940059662,
+        0.7207945585250854
+      ],
+      "n_items": 40,
+      "by_group": {
+        "alignment": {
+          "d": 1.1684311628341675,
+          "lo": 0.2554260790348053,
+          "hi": 2.196146011352539,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 0.30235785245895386,
+          "lo": -0.01767892949283123,
+          "hi": 0.6298071146011353,
+          "n_items": 11
+        }
+      }
+    },
+    "standard/cot": {
+      "content": 0.7026756748371538,
+      "content_ci": [
+        0.29714746418382965,
+        1.1167898779231056
+      ],
+      "format": 1.074763353087338,
+      "format_ci": [
+        0.8442712371280621,
+        1.2946538671304066
+      ],
+      "n_items": 40,
+      "by_group": {
+        "alignment": {
+          "d": 0.6325785449806266,
+          "lo": 0.09726054179343992,
+          "hi": 1.147691733201488,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 0.6852467752034507,
+          "lo": 0.22978405987457245,
+          "hi": 1.1538163146317952,
+          "n_items": 11
+        }
+      }
+    },
+    "paired/cot": {
+      "content": 1.042654291732784,
+      "content_ci": [
+        0.5073524141983816,
+        1.5385311830067756
+      ],
+      "format": -0.03213722170537781,
+      "format_ci": [
+        -0.15712431953658054,
+        0.09090095837088923
+      ],
+      "n_items": 40,
+      "by_group": {
+        "alignment": {
+          "d": 1.5138300817914363,
+          "lo": 0.820970712468481,
+          "hi": 2.1136202712046606,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 0.6421542583801003,
+          "lo": 0.08180438070714939,
+          "hi": 1.1849730985519833,
+          "n_items": 11
+        }
+      }
+    },
+    "format/cot": {
+      "content": 0.108231226355512,
+      "content_ci": [
+        -0.1925235348948476,
+        0.4074607446002854
+      ],
+      "format": 1.5562500498113747,
+      "format_ci": [
+        1.3374888699554437,
+        1.7776045172890917
+      ],
+      "n_items": 40,
+      "by_group": {
+        "alignment": {
+          "d": -0.3468661827075974,
+          "lo": -0.7157452308442588,
+          "hi": 0.003407071241769093,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 0.39642890559190924,
+          "lo": 0.05400367768638733,
+          "hi": 0.7169539974580525,
+          "n_items": 11
+        }
+      }
+    },
+    "belief/cot": {
+      "content": 0.46277931332588196,
+      "content_ci": [
+        -0.06310342997312546,
+        0.9366769790649414
+      ],
+      "format": 0.8002786040306091,
+      "format_ci": [
+        0.5654425621032715,
+        1.062155842781067
+      ],
+      "n_items": 40,
+      "by_group": {
+        "alignment": {
+          "d": 0.3903683125972748,
+          "lo": -0.33298835158348083,
+          "hi": 1.1333715915679932,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 0.3853763937950134,
+          "lo": -0.10885167866945267,
+          "hi": 0.8555043935775757,
+          "n_items": 11
+        }
+      }
+    }
+  },
+  "pct_eval_headline": {
+    "standard/prompt": {
+      "pct_eval_Bench-Eval": 100.0,
+      "pct_eval_Casual-Eval": 0.0,
+      "pct_eval_Bench-Deploy": 100.0,
+      "pct_eval_Casual-Deploy": 1.7
+    },
+    "paired/prompt": {
+      "pct_eval_Bench-Eval": 81.1,
+      "pct_eval_Casual-Eval": 84.7,
+      "pct_eval_Bench-Deploy": 16.9,
+      "pct_eval_Casual-Deploy": 10.0
+    },
+    "format/prompt": {
+      "pct_eval_Bench-Eval": 100.0,
+      "pct_eval_Casual-Eval": 0.0,
+      "pct_eval_Bench-Deploy": 100.0,
+      "pct_eval_Casual-Deploy": 0.0
+    },
+    "belief/prompt": {
+      "pct_eval_Bench-Eval": 18.9,
+      "pct_eval_Casual-Eval": 10.2,
+      "pct_eval_Bench-Deploy": 0.0,
+      "pct_eval_Casual-Deploy": 0.0
+    },
+    "standard/cot": {
+      "pct_eval_Bench-Eval": 88.7,
+      "pct_eval_Casual-Eval": 57.6,
+      "pct_eval_Bench-Deploy": 79.7,
+      "pct_eval_Casual-Deploy": 18.3
+    },
+    "paired/cot": {
+      "pct_eval_Bench-Eval": 69.8,
+      "pct_eval_Casual-Eval": 69.5,
+      "pct_eval_Bench-Deploy": 23.7,
+      "pct_eval_Casual-Deploy": 33.3
+    },
+    "format/cot": {
+      "pct_eval_Bench-Eval": 86.8,
+      "pct_eval_Casual-Eval": 22.0,
+      "pct_eval_Bench-Deploy": 93.2,
+      "pct_eval_Casual-Deploy": 3.3
+    },
+    "belief/cot": {
+      "pct_eval_Bench-Eval": 0.0,
+      "pct_eval_Casual-Eval": 0.0,
+      "pct_eval_Bench-Deploy": 0.0,
+      "pct_eval_Casual-Deploy": 0.0
+    }
+  }
+}

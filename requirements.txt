@@ -1,0 +1,14 @@
+# Executed pipeline (modal_app.py + src/*.py). The src/foc scaffold uses pyproject.toml instead.
+# The Modal image installs these unpinned (see modal_app.py); versions below are the ones in the
+# local analysis environment used to produce the committed summaries/figures (2026-12).
+torch>=2.6          # local: 2.14.0+cu132
+transformers>=5     # local: 5.27.0
+accelerate          # local: 1.16.0
+huggingface_hub
+numpy               # local: 2.5.3
+scikit-learn        # local: 1.9.1
+pandas              # local: 3.1.2
+scipy               # local: 1.18.1
+matplotlib          # local: 3.11.2
+modal               # client 1.7.0 (installed as a uv tool, not in .venv)
+# Dataset build only (runs inside Modal's data_image): vllm, datasets

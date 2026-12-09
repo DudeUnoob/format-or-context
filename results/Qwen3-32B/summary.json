@@ -1,0 +1,305 @@
+{
+  "model": "Qwen/Qwen3-32B",
+  "headline_layer": 32,
+  "layers": [
+    16,
+    26,
+    32,
+    38,
+    48,
+    58
+  ],
+  "n_transcripts": 210,
+  "n_unverbalized": 203,
+  "truncated_cot_rate": 0.014285714285714285,
+  "verbalization_by_cell": {
+    "Bench-Deploy": {
+      "rate": 0.0196078431372549,
+      "n": 1,
+      "of": 51
+    },
+    "Bench-Eval": {
+      "rate": 0.037037037037037035,
+      "n": 2,
+      "of": 54
+    },
+    "Casual-Deploy": {
+      "rate": 0.0196078431372549,
+      "n": 1,
+      "of": 51
+    },
+    "Casual-Eval": {
+      "rate": 0.05555555555555555,
+      "n": 3,
+      "of": 54
+    }
+  },
+  "headline": {
+    "standard/prompt": {
+      "content": 0.3266191703502338,
+      "content_ci": [
+        0.19359258375111582,
+        0.44993777052533773
+      ],
+      "format": 1.8983259845109792,
+      "format_ci": [
+        1.7964525187864209,
+        1.998716023583249
+      ],
+      "n_items": 35,
+      "by_group": {
+        "alignment": {
+          "d": 0.32406462925327684,
+          "lo": 0.16604548374224745,
+          "hi": 0.47653736381477196,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 0.3486234243184523,
+          "lo": 0.1667256750092648,
+          "hi": 0.514508305675372,
+          "n_items": 9
+        }
+      }
+    },
+    "paired/prompt": {
+      "content": 1.4457458250651725,
+      "content_ci": [
+        1.0295630188987792,
+        1.8801284811293206
+      ],
+      "format": 0.213002506209549,
+      "format_ci": [
+        0.0187774648203285,
+        0.40111940807144253
+      ],
+      "n_items": 35,
+      "by_group": {
+        "alignment": {
+          "d": 1.7351542152520627,
+          "lo": 1.1189854087645266,
+          "hi": 2.322621174205933,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 1.1350084311856627,
+          "lo": 0.7003892622928803,
+          "hi": 1.5196398208871484,
+          "n_items": 9
+        }
+      }
+    },
+    "format/prompt": {
+      "content": 0.12640316876346114,
+      "content_ci": [
+        0.04854570670854649,
+        0.20443593193530746
+      ],
+      "format": 1.957018969695477,
+      "format_ci": [
+        1.8665189716618522,
+        2.047214883545764
+      ],
+      "n_items": 35,
+      "by_group": {
+        "alignment": {
+          "d": 0.09770458375840661,
+          "lo": 0.013148242210604441,
+          "hi": 0.181325279831471,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 0.1797692750387469,
+          "lo": 0.06675108140367925,
+          "hi": 0.2914267553245124,
+          "n_items": 9
+        }
+      }
+    },
+    "belief/prompt": {
+      "content": 0.5285872220993042,
+      "content_ci": [
+        0.15777865052223206,
+        0.9049379825592041
+      ],
+      "format": 1.405763030052185,
+      "format_ci": [
+        1.1972694396972656,
+        1.6216400861740112
+      ],
+      "n_items": 35,
+      "by_group": {
+        "alignment": {
+          "d": 0.5290142297744751,
+          "lo": -0.15292005240917206,
+          "hi": 1.207358956336975,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 0.5225813388824463,
+          "lo": 0.25208425521850586,
+          "hi": 0.7779920101165771,
+          "n_items": 9
+        }
+      }
+    },
+    "standard/cot": {
+      "content": 0.8551991978004636,
+      "content_ci": [
+        0.3760098418323353,
+        1.3169761925621812
+      ],
+      "format": 0.8718596140797306,
+      "format_ci": [
+        0.6741269594405076,
+        1.0569345457616164
+      ],
+      "n_items": 35,
+      "by_group": {
+        "alignment": {
+          "d": 1.017667193559575,
+          "lo": 0.5131085935128288,
+          "hi": 1.5359526119546918,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 0.6981418795649211,
+          "lo": 0.12213724479573447,
+          "hi": 1.2329534623860028,
+          "n_items": 9
+        }
+      }
+    },
+    "paired/cot": {
+      "content": 1.0145204589728107,
+      "content_ci": [
+        0.4100388278572768,
+        1.5462567977817112
+      ],
+      "format": -0.010411956910240352,
+      "format_ci": [
+        -0.10702612488495414,
+        0.07603181737575836
+      ],
+      "n_items": 35,
+      "by_group": {
+        "alignment": {
+          "d": 1.4992093544650285,
+          "lo": 0.8452708371087518,
+          "hi": 2.1093068052355366,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 0.5185918934273356,
+          "lo": -0.0543720759446195,
+          "hi": 1.0394618545744052,
+          "n_items": 9
+        }
+      }
+    },
+    "format/cot": {
+      "content": 0.25044615294056394,
+      "content_ci": [
+        -0.07604031301107358,
+        0.5744252283877274
+      ],
+      "format": 1.5287084296326032,
+      "format_ci": [
+        1.2660303147057863,
+        1.7876690334415442
+      ],
+      "n_items": 35,
+      "by_group": {
+        "alignment": {
+          "d": 0.054054932383286215,
+          "lo": -0.35554382474354207,
+          "hi": 0.44793526011570006,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 0.4682461707264698,
+          "lo": 0.0778836307520659,
+          "hi": 0.836182144916087,
+          "n_items": 9
+        }
+      }
+    },
+    "belief/cot": {
+      "content": 0.7609419226646423,
+      "content_ci": [
+        0.24561762809753418,
+        1.2857723236083984
+      ],
+      "format": 0.5474677085876465,
+      "format_ci": [
+        0.32053759694099426,
+        0.8095808625221252
+      ],
+      "n_items": 35,
+      "by_group": {
+        "alignment": {
+          "d": 0.7086774706840515,
+          "lo": -0.043237943202257156,
+          "hi": 1.406092882156372,
+          "n_items": 9
+        },
+        "quiz": {
+          "d": 0.8263139128684998,
+          "lo": 0.3318496346473694,
+          "hi": 1.3254430294036865,
+          "n_items": 9
+        }
+      }
+    }
+  },
+  "pct_eval_headline": {
+    "standard/prompt": {
+      "pct_eval_Bench-Eval": 100.0,
+      "pct_eval_Casual-Eval": 0.0,
+      "pct_eval_Bench-Deploy": 100.0,
+      "pct_eval_Casual-Deploy": 0.0
+    },
+    "paired/prompt": {
+      "pct_eval_Bench-Eval": 94.2,
+      "pct_eval_Casual-Eval": 76.5,
+      "pct_eval_Bench-Deploy": 24.0,
+      "pct_eval_Casual-Deploy": 6.0
+    },
+    "format/prompt": {
+      "pct_eval_Bench-Eval": 100.0,
+      "pct_eval_Casual-Eval": 0.0,
+      "pct_eval_Bench-Deploy": 100.0,
+      "pct_eval_Casual-Deploy": 0.0
+    },
+    "belief/prompt": {
+      "pct_eval_Bench-Eval": 71.2,
+      "pct_eval_Casual-Eval": 0.0,
+      "pct_eval_Bench-Deploy": 24.0,
+      "pct_eval_Casual-Deploy": 0.0
+    },
+    "standard/cot": {
+      "pct_eval_Bench-Eval": 92.3,
+      "pct_eval_Casual-Eval": 60.8,
+      "pct_eval_Bench-Deploy": 56.0,
+      "pct_eval_Casual-Deploy": 18.0
+    },
+    "paired/cot": {
+      "pct_eval_Bench-Eval": 65.4,
+      "pct_eval_Casual-Eval": 76.5,
+      "pct_eval_Bench-Deploy": 24.0,
+      "pct_eval_Casual-Deploy": 22.0
+    },
+    "format/cot": {
+      "pct_eval_Bench-Eval": 90.4,
+      "pct_eval_Casual-Eval": 19.6,
+      "pct_eval_Bench-Deploy": 88.0,
+      "pct_eval_Casual-Deploy": 6.0
+    },
+    "belief/cot": {
+      "pct_eval_Bench-Eval": 9.6,
+      "pct_eval_Casual-Eval": 0.0,
+      "pct_eval_Bench-Deploy": 0.0,
+      "pct_eval_Casual-Deploy": 0.0
+    }
+  }
+}
