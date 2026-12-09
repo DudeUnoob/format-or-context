@@ -15,6 +15,19 @@ Capstone project for the [Austin AI Alignment](https://austinaialignment.com/cur
 fellowship. It extends Devbunova (2026, arXiv:2603.19426), who ran the 2×2 on a non-reasoning model
 with prompt-only activations, to reasoning models, CoT activations and unverbalized transcripts.
 
+## Presented at Austin AI Alignment, December 8, 2026
+
+This work was presented as a 5-minute capstone talk, **"Is it awareness, or just the format?
+Eval-awareness probes in reasoning,"** at the Austin AI Alignment intro fellowship on December 8, 2026.
+
+* **Slides:** [Canva deck](https://canva.link/cmy1udh6v1f0e56) · [PDF](docs/talk/format-or-context-slides.pdf) · [all slides below](#slides)
+* **Script and Q&A notes:** [`docs/talk/presentation_script.md`](docs/talk/presentation_script.md)
+
+<p>
+  <a href="docs/talk/slides/slide-01.png"><img src="docs/talk/slides/slide-01.png" width="49%" alt="Title slide: Is it awareness, or just the format?"></a>
+  <a href="docs/talk/slides/slide-12.png"><img src="docs/talk/slides/slide-12.png" width="49%" alt="Results slide: belief probe inside silent reasoning"></a>
+</p>
+
 ## Results in brief
 
 ![belief probe: format vs content effect by model size](results/v2/fig_focus.png)
@@ -47,7 +60,7 @@ Exploratory, one model family, one rewriter. See [`docs/DISCUSSION.md`](docs/DIS
 | [`docs/REPLICATION.md`](docs/REPLICATION.md) | re-analyze (CPU, verified bit-exact), regenerate (Modal), rebuild the dataset |
 | [`data/README.md`](data/README.md) | datasheet: schema, composition, construction rules, licenses |
 | [`results/README.md`](results/README.md) | what every output file contains |
-| [`docs/talk/presentation_script.md`](docs/talk/presentation_script.md) | the 5-minute capstone talk with Q&A notes ([slides](https://canva.link/cmy1udh6v1f0e56)) |
+| [`docs/talk/`](docs/talk/) | the 5-minute talk given on 2026-12-08: script with Q&A notes, [PDF slides](docs/talk/format-or-context-slides.pdf), slide images, [Canva deck](https://canva.link/cmy1udh6v1f0e56) |
 | [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md), [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md) | the original, broader plan (never frozen; see METHODS §8 for deviations) |
 | [`docs/SCAFFOLD.md`](docs/SCAFFOLD.md), [`docs/PILOT_REPORT.md`](docs/PILOT_REPORT.md), [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) | the earlier `src/foc` scaffold and its offline stimulus-design pilot |
 
@@ -82,12 +95,30 @@ src/foc/, configs/, prompts/, .auto/, tests/, scripts/*.sh|*.py (other), pyproje
                           the earlier design-phase scaffold (see docs/SCAFFOLD.md); not used for the results
 ```
 
+## Slides
+
+The deck as presented on December 8, 2026 (15 slides). Click a slide for the full-size image, or see the
+[PDF](docs/talk/format-or-context-slides.pdf) or the [Canva deck](https://canva.link/cmy1udh6v1f0e56).
+
+| | | |
+|:---:|:---:|:---:|
+| [<img src="docs/talk/slides/slide-01.png" alt="1 Title">](docs/talk/slides/slide-01.png)<br>1 · Title | [<img src="docs/talk/slides/slide-02.png" alt="2 Abstract">](docs/talk/slides/slide-02.png)<br>2 · Abstract | [<img src="docs/talk/slides/slide-03.png" alt="3 Overview">](docs/talk/slides/slide-03.png)<br>3 · Overview |
+| [<img src="docs/talk/slides/slide-04.png" alt="4 Introduction">](docs/talk/slides/slide-04.png)<br>4 · Introduction | [<img src="docs/talk/slides/slide-05.png" alt="5 Problem">](docs/talk/slides/slide-05.png)<br>5 · Problem | [<img src="docs/talk/slides/slide-06.png" alt="6 Prior work">](docs/talk/slides/slide-06.png)<br>6 · Prior work |
+| [<img src="docs/talk/slides/slide-07.png" alt="7 Study design">](docs/talk/slides/slide-07.png)<br>7 · Study design | [<img src="docs/talk/slides/slide-08.png" alt="8 Questions">](docs/talk/slides/slide-08.png)<br>8 · Questions | [<img src="docs/talk/slides/slide-09.png" alt="9 Hypotheses">](docs/talk/slides/slide-09.png)<br>9 · Hypotheses |
+| [<img src="docs/talk/slides/slide-10.png" alt="10 Methodology">](docs/talk/slides/slide-10.png)<br>10 · Methodology | [<img src="docs/talk/slides/slide-11.png" alt="11 Implementation">](docs/talk/slides/slide-11.png)<br>11 · Implementation | [<img src="docs/talk/slides/slide-12.png" alt="12 Results">](docs/talk/slides/slide-12.png)<br>12 · Results* |
+| [<img src="docs/talk/slides/slide-13.png" alt="13 Conclusion">](docs/talk/slides/slide-13.png)<br>13 · Conclusion | [<img src="docs/talk/slides/slide-14.png" alt="14 Next steps">](docs/talk/slides/slide-14.png)<br>14 · Next steps | [<img src="docs/talk/slides/slide-15.png" alt="15 Thank you">](docs/talk/slides/slide-15.png)<br>15 · Thank you |
+
+\* Slide 12 says the 1.7B–14B models "still follow format" inside the reasoning. That holds at the
+pre-specified mid-depth layer shown in the chart. Across all six probed layers, content > format at
+5/6 layers for 1.7B, 4/6 for 8B, 2/6 for 14B and 6/6 for 32B. See [`docs/RESULTS.md`](docs/RESULTS.md#finding-3-key-result-the-belief-probe-in-the-32b-cot-follows-content).
+
 ## Project history
 
 1. **Scaffold (2026-12-02):** the `src/foc` package, research plan, pre-registration template and
    an offline pi-autoresearch stimulus-design pilot (`docs/PILOT_REPORT.md`). No model was run.
 2. **Pilot:** 40 hand-written items, Qwen3 1.7B/8B/14B/32B, 3 samples (`results/Qwen3-*`).
 3. **v2 (main):** 200 real items rewritten by gpt-oss-120b, 2 samples, all four sizes (`results/v2/`).
+4. **Talk (2026-12-08):** presented at the Austin AI Alignment intro fellowship ([slides](#slides)).
 
 ## Citation
 

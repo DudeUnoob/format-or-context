@@ -102,3 +102,5 @@ A 2×2 design:
 
 
 **GitHub (2026-12-08):** the local folder is a git working copy of https://github.com/DudeUnoob/format-or-context. The earlier `src/foc` scaffold (never run on GPU) sits alongside the executed pipeline; see `docs/SCAFFOLD.md`. Docs: `docs/{LITERATURE_REVIEW,METHODS,RESULTS,DISCUSSION,REPLICATION}.md`, `data/README.md`, `results/README.md`. Activations (`acts.npz`) are gitignored and published as release `activations-v1` (`scripts/fetch_activations.py`); shard files are gitignored.
+
+**Talk given 2026-12-08** at Austin AI Alignment. The README links the Canva deck and embeds the exported slides (`docs/talk/slides/slide-NN.png`, 1200px) and the PDF (`docs/talk/format-or-context-slides.pdf`). Slide 12's "1.7B–14B still follow format" is captioned in the README with the layer-sweep caveat.
